@@ -1,6 +1,6 @@
 small-enterprise-network/
 ├── README.md
-├── images/
+├── digrams
 │   └── small-enterprise-topology.png
 ├── configs/
 │   ├── router/
@@ -8,6 +8,7 @@ small-enterprise-network/
 ├── services/
 │   ├── dhcp/
 │   └── dns/
+├── screenshots/
 ├── documentation/
 │   ├── addressing-plan.md
 │   └── testing.md

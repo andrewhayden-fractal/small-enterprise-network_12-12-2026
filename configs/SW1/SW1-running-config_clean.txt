@@ -1,0 +1,117 @@
+
+!
+! ==========================================
+! Small Enterprise Network
+! Switch: SW1
+! Platform: Cisco IOSvL2
+! Switching: Layer 2
+! VLANs: 10, 20, 30, 50
+! ==========================================
+!
+hostname SW1
+!
+vtp mode transparent
+!
+! ==========================================
+! VLAN DATABASE
+! ==========================================
+!
+vlan 10
+ name ADMIN
+!
+vlan 20
+ name SALES
+!
+vlan 30
+ name IT
+!
+vlan 50
+ name SERVERS
+!
+! ==========================================
+! SPANNING TREE
+! ==========================================
+!
+spanning-tree mode pvst
+spanning-tree extend system-id
+!
+! ==========================================
+! TRUNK CONNECTION TO R1
+! ==========================================
+!
+interface GigabitEthernet0/0
+ description TRUNK TO R1
+ switchport trunk encapsulation dot1q
+ switchport trunk allowed vlan 10,20,30,50
+ switchport mode trunk
+!
+! ==========================================
+! ADMIN VLAN 10
+! ==========================================
+!
+interface range GigabitEthernet0/1 - 3
+ description ADMIN ACCESS PORT
+ switchport mode access
+ switchport access vlan 10
+ spanning-tree portfast edge
+!
+! ==========================================
+! SALES VLAN 20
+! ==========================================
+!
+interface range GigabitEthernet1/0 - 3
+ description SALES ACCESS PORT
+ switchport mode access
+ switchport access vlan 20
+ spanning-tree portfast edge
+!
+! ==========================================
+! SERVER VLAN 50
+! ==========================================
+!
+interface range GigabitEthernet2/0 - 3
+ description SERVER ACCESS PORT
+ switchport mode access
+ switchport access vlan 50
+ spanning-tree portfast edge
+!
+! ==========================================
+! IT VLAN 30
+! ==========================================
+!
+interface range GigabitEthernet3/0 - 3
+ description IT ACCESS PORT
+ switchport mode access
+ switchport access vlan 30
+ spanning-tree portfast edge
+!
+! ==========================================
+! MANAGEMENT INTERFACE
+! ==========================================
+!
+interface Vlan50
+ description SWITCH MANAGEMENT
+ ip address 10.0.50.2 255.255.255.0
+ no shutdown
+!
+ip default-gateway 10.0.50.1
+!
+! ==========================================
+! MANAGEMENT SERVICES
+! ==========================================
+!
+no ip http server
+no ip http secure-server
+!
+! ==========================================
+! ACCESS LINES
+! ==========================================
+!
+line console 0
+ logging synchronous
+!
+line vty 0 4
+ login
+ transport input none
+!
+end

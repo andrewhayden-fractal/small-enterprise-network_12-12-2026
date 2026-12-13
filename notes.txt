@@ -1,0 +1,2 @@
+- Why did I use Alpine Linux in the server VLAN? They're great instances, but not hosts.
+- Cleaned up topology and labels between completion of DNS and DHCP and creation of topology diagram
