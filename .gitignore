@@ -1,0 +1,64 @@
+
+# =========================
+# GNS3 Project Files
+# =========================
+
+# Runtime and temporary files
+*.pid
+*.lock
+*.log
+*.tmp
+*.bak
+
+# GNS3 project runtime data
+.project-cache/
+.gns3-cache/
+
+# =========================
+# Operating System
+# =========================
+
+# Windows
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Linux
+*~
+.nfs*
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# =========================
+# Editors and IDEs
+# =========================
+
+.obsidian/
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# =========================
+# Python (if used for automation)
+# =========================
+
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# =========================
+# Sensitive Information
+# =========================
+
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+credentials/
