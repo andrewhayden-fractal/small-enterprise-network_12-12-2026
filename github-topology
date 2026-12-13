@@ -1,0 +1,14 @@
+small-enterprise-network/
+├── README.md
+├── images/
+│   └── small-enterprise-topology.png
+├── configs/
+│   ├── router/
+│   └── switch/
+├── services/
+│   ├── dhcp/
+│   └── dns/
+├── documentation/
+│   ├── addressing-plan.md
+│   └── testing.md
+└── .gitignore
